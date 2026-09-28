@@ -49,7 +49,9 @@
         /* ══════════════════════════════
            CARDS GRID — compact front faces
         ══════════════════════════════ */
-        .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:4rem;}
+        .cards-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:4rem;}
+        .cards-grid .card{grid-column:span 2;}
+        .cards-grid .card:nth-child(n+7){grid-column:span 3;}
 
         .card{
             background:var(--surface);padding:1.6rem 1.4rem;
@@ -189,6 +191,7 @@
 
         @media(max-width:900px){
             .cards-grid{grid-template-columns:1fr 1fr;}
+            .cards-grid .card,.cards-grid .card:nth-child(n+7){grid-column:auto;}
             .card.wide{grid-column:1/-1;flex-direction:column;}
             .wide-bullets{grid-template-columns:1fr;}
             .flip-card-inner{grid-template-columns:1fr;gap:1.5rem;padding:2rem 1.6rem;}
@@ -239,90 +242,37 @@
             </div>
         </header>
 
-        <section>
-            <div class="section-header">PROJECTS</div>
-            <div class="cards-grid">
-
-                <div class="card fade-in" data-id="1" style="animation-delay:.05s" onclick="openOverlay(1)">
-                    <div class="card-index">01 — AI/ML</div>
-                    <div class="card-title">RhythmRx</div>
-                    <div class="card-stack">FastAPI · LlamaIndex · ChromaDB · PubMedBERT · Supabase</div>
-                    <a href="https://github.com/UnitedAI-Projects/Team-Accessibility" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
-                    <div class="card-hint">click for description ↻</div>
-                </div>
-
-                <div class="card fade-in" data-id="2" style="animation-delay:.1s" onclick="openOverlay(2)">
-                    <div class="card-index">02 — AI/ML</div>
-                    <div class="card-title">Multi-Agent Incident Response</div>
-                    <div class="card-stack">LangGraph · LLaMA 3 · Groq API · Python · JSON</div>
-                    <a href="https://github.com/arpikhot/Cloud-Incident--Response-AI-" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
-                    <div class="card-hint">click for description ↻</div>
-                </div>
-
-                <div class="card fade-in" data-id="3" style="animation-delay:.15s" onclick="openOverlay(3)">
-                    <div class="card-index">03 — DATA</div>
-                    <div class="card-title">Crime Hotspot Prediction</div>
-                    <div class="card-stack">Python · Streamlit · Pandas · scikit-learn · Plotly</div>
-                    <a href="https://github.com/arpikhot/CityUnmasked---Visualization-and-Analysis" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
-                    <div class="card-hint">click for description ↻</div>
-                </div>
-
-                <div class="card fade-in" data-id="4" style="animation-delay:.2s" onclick="openOverlay(4)">
-                    <div class="card-index">04 — FULL-STACK</div>
-                    <div class="card-title">CuseRents</div>
-                    <div class="card-stack">Django · React · RESTful APIs · SQL · OAuth 2.0</div>
-                    <a href="#" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
-                    <div class="card-hint">click for description ↻</div>
-                </div>
-
-                <div class="card fade-in" data-id="5" style="animation-delay:.25s" onclick="openOverlay(5)">
-                    <div class="card-index">05 — FULL-STACK</div>
-                    <div class="card-title">Automated Poster Scoring</div>
-                    <div class="card-stack">Backend APIs · QR Identification · Real-time Scoring</div>
-                    <a href="https://github.com/arpikhot/Poster-Scoring-System" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
-                    <div class="card-hint">click for description ↻</div>
-                </div>
-
-                <div class="card fade-in" data-id="6" style="animation-delay:.3s" onclick="openOverlay(6)">
-                    <div class="card-index">06 — AI/ML</div>
-                    <div class="card-title">Medical Image Analysis</div>
-                    <div class="card-stack">Federated Learning · PyTorch · Flower · ResNet · FedAvg</div>
-                    <a href="https://github.com/arpikhot/MEDICAL-IMAGE-ANALYSIS" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
-                    <div class="card-hint">click for description ↻</div>
-                </div>
-
-                <div class="card wide fade-in" data-id="7" style="animation-delay:.35s" onclick="openOverlay(7)">
-                    <div class="wide-left">
-                        <div class="card-index">07 — ML</div>
-                        <div class="card-title">Sentiment Analysis</div>
-                        <div class="card-stack">Python · scikit-learn · NLP · Ridge · KNN · Random Forest</div>
-                        <a href="https://github.com/arpikhot/Sentiment-Analysis" target="_blank" class="card-link" onclick="event.stopPropagation()" style="margin-top:.5rem">↗ VIEW CODE</a>
-                        <div class="card-hint" style="margin-top:.4rem">click for description ↻</div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
         <!-- EXPERIENCE -->
         <section>
             <div class="section-header">EXPERIENCE</div>
             <div class="experience-timeline">
                 <div class="experience-item fade-in">
                     <div class="experience-header">
-                        <div><div class="experience-title">Software Developer · <span class="experience-company">iConsult Collaborative</span></div></div>
-                        <div class="experience-date">Mar 2025 - Present · Syracuse, NY</div>
+                        <div><div class="experience-title">AI Software Engineer · <span class="experience-company">Quneu Inc.</span></div></div>
+                        <div class="experience-date">Sep 2026 - Present · Miami, FL (Remote)</div>
                     </div>
                     <div class="experience-description"><ul>
-                        <li>Delivered production iOS features in Agile sprints with iterative releases</li>
-                        <li>Integrated REST APIs and built reusable UI components for consistent performance</li>
-                        <li>Improved reliability via code reviews, unit testing, and stable deployments</li>
+                        <li>Architected 470 REST API endpoints across 5 microservices for a production AI model platform.</li>
+                        <li>Resolved dynamic tensor-shape bottlenecks by integrating Flash Attention into the training pipeline.</li>
+                        <li>Designed ternary-weight LLM quantization, cutting model storage by 87.5% for efficient inference.</li>
+                        <li>Fine-tuned a chemical compound analysis model, shipped via FastAPI, Docker, and CI/CD on Linux.</li>
                     </ul></div>
                 </div>
                 <div class="experience-item fade-in" style="animation-delay:.1s">
                     <div class="experience-header">
-                        <div><div class="experience-title">Android Developer Intern · <span class="experience-company">JustJobsHR</span></div></div>
+                        <div><div class="experience-title">Software Engineer · <span class="experience-company">iConsult Collaborative</span></div></div>
+                        <div class="experience-date">Mar 2025 - May 2026 · Syracuse, NY</div>
+                    </div>
+                    <div class="experience-description"><ul>
+                        <li>Delivered production iOS features through Agile sprints based on user feedback.</li>
+                        <li>Integrated REST APIs and built reusable UI components for new workflows.</li>
+                        <li>Improved reliability through code reviews, unit testing, and release support.</li>
+                        <li>Partnered with product, QA, and design to triage bugs and prioritize enhancements.</li>
+                    </ul></div>
+                </div>
+                <div class="experience-item fade-in" style="animation-delay:.2s">
+                    <div class="experience-header">
+                        <div><div class="experience-title">Backend Developer · <span class="experience-company">JustJobsHR</span></div></div>
                         <div class="experience-date">May 2024 - Jul 2024</div>
                     </div>
                     <div class="experience-description"><ul>
@@ -331,7 +281,7 @@
                         <li>Streamlined API calls with caching and added integration tests for stability</li>
                     </ul></div>
                 </div>
-                <div class="experience-item fade-in" style="animation-delay:.2s">
+                <div class="experience-item fade-in" style="animation-delay:.3s">
                     <div class="experience-header">
                         <div><div class="experience-title">Machine Learning Engineer · <span class="experience-company">Lawyantra</span></div></div>
                         <div class="experience-date">Dec 2023 - May 2024</div>
@@ -342,6 +292,77 @@
                         <li>Automated evaluation improving accuracy by 18%, cutting test cycles by 30%</li>
                     </ul></div>
                 </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">PROJECTS</div>
+            <div class="cards-grid">
+
+                <div class="card fade-in" data-id="1" style="animation-delay:.05s" onclick="openOverlay(1)">
+                    <div class="card-index">01 — AI/ML</div>
+                    <div class="card-title">Computer-Use Automation System</div>
+                    <div class="card-stack">Python · Playwright · LLM Agents (Groq) · FastAPI · SQLite · Pydantic</div>
+                    <a href="https://github.com/arpikhot/MemberDesk--Interface" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="2" style="animation-delay:.1s" onclick="openOverlay(2)">
+                    <div class="card-index">02 — AI/ML</div>
+                    <div class="card-title">RhythmRx</div>
+                    <div class="card-stack">FastAPI · LlamaIndex · ChromaDB · PubMedBERT · Supabase</div>
+                    <a href="https://github.com/UnitedAI-Projects/Team-Accessibility" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="3" style="animation-delay:.15s" onclick="openOverlay(3)">
+                    <div class="card-index">03 — AI/ML</div>
+                    <div class="card-title">Multi-Agent Incident Response</div>
+                    <div class="card-stack">LangGraph · LLaMA 3 · Groq API · Python · JSON</div>
+                    <a href="https://github.com/arpikhot/Cloud-Incident--Response-AI-" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="4" style="animation-delay:.2s" onclick="openOverlay(4)">
+                    <div class="card-index">04 — DATA</div>
+                    <div class="card-title">Crime Hotspot Prediction</div>
+                    <div class="card-stack">Python · Streamlit · Pandas · scikit-learn · Plotly</div>
+                    <a href="https://github.com/arpikhot/CityUnmasked---Visualization-and-Analysis" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="5" style="animation-delay:.25s" onclick="openOverlay(5)">
+                    <div class="card-index">05 — FULL-STACK</div>
+                    <div class="card-title">CuseRents</div>
+                    <div class="card-stack">Django · React · RESTful APIs · SQL · OAuth 2.0</div>
+                    <a href="#" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="6" style="animation-delay:.3s" onclick="openOverlay(6)">
+                    <div class="card-index">06 — FULL-STACK</div>
+                    <div class="card-title">Automated Poster Scoring</div>
+                    <div class="card-stack">Backend APIs · QR Identification · Real-time Scoring</div>
+                    <a href="https://github.com/arpikhot/Poster-Scoring-System" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="7" style="animation-delay:.35s" onclick="openOverlay(7)">
+                    <div class="card-index">07 — AI/ML</div>
+                    <div class="card-title">Medical Image Analysis</div>
+                    <div class="card-stack">Federated Learning · PyTorch · Flower · ResNet · FedAvg</div>
+                    <a href="https://github.com/arpikhot/MEDICAL-IMAGE-ANALYSIS" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
+                <div class="card fade-in" data-id="8" style="animation-delay:.4s" onclick="openOverlay(8)">
+                    <div class="card-index">08 — ML</div>
+                    <div class="card-title">Sentiment Analysis</div>
+                    <div class="card-stack">Python · scikit-learn · NLP · Ridge · KNN · Random Forest</div>
+                    <a href="https://github.com/arpikhot/Sentiment-Analysis" target="_blank" class="card-link" onclick="event.stopPropagation()">↗ VIEW CODE</a>
+                    <div class="card-hint">click for description ↻</div>
+                </div>
+
             </div>
         </section>
 
@@ -459,13 +480,14 @@
         });
 
         const projects={
-            1:{num:'01 — AI/ML',name:'RhythmRx',stack:'FastAPI · LlamaIndex · ChromaDB · PubMedBERT · Supabase',link:'https://github.com/UnitedAI-Projects/Team-Accessibility',bullets:['Built RAG pipeline via LlamaIndex + ChromaDB over 95 PubMed papers for evidence-based therapy.','Designed caregiver UI with SHA-256 PIN auth, BPM override, WCAG 2.1 AA for Parkinson\'s patients.','Integrated MusicBrainz, YouTube & TMDb APIs for era-matched songs personalized by PD stage.','Implemented 3-layer hallucination defence for clinical BPM safety across 4 PD stages.']},
-            2:{num:'02 — AI/ML',name:'Multi-Agent Incident Response',stack:'LangGraph · LLaMA 3 · Groq API · Python · JSON',link:'https://github.com/arpikhot/Cloud-Incident--Response-AI-',bullets:['Built LangGraph multi-agent pipeline using Groq API and LLaMA 3.3-70B for cloud incident response.','Engineered tool-grounded reasoning with log queries, metric analysis, and runbook lookup agents.','Simulated CPU overload, bad deployment, and cascading failure scenarios for LLM evaluation.','Achieved 95% diagnosis accuracy with automated postmortem reports and root cause analysis.']},
-            3:{num:'03 — DATA',name:'Crime Hotspot Prediction',stack:'Python · Streamlit · Pandas · scikit-learn · Plotly',link:'https://github.com/arpikhot/CityUnmasked---Visualization-and-Analysis',bullets:['Built Streamlit dashboard analyzing Syracuse crime, vacancy, unfit, and code violation datasets.','Used BallTree (Haversine) for hotspot analysis — crime was 2x higher within 100m of blight.','Built Logistic Regression model predicting 4 high-risk zones and 10 hotspot locations.','Used statsmodels Granger causality + Plotly visuals to support targeted city interventions.']},
-            4:{num:'04 — FULL-STACK',name:'CuseRents',stack:'Django · React · RESTful APIs · SQL · OAuth 2.0',link:'#',bullets:['Built full-stack rental marketplace using Django REST, ORM and React Hooks for end-to-end bookings.','Implemented OAuth 2.0 auth with protected routes, access control, and secure transactions.','Added distance-based search and optimized DB queries to improve UX by 40%.','Designed modular services and normalized schemas to improve scalability and feature delivery.']},
-            5:{num:'05 — FULL-STACK',name:'Automated Poster Scoring',stack:'Backend APIs · QR Identification · Real-time Scoring',link:'https://github.com/arpikhot/Poster-Scoring-System',bullets:['Developed secure web system with backend APIs, QR-based identification, and real-time scoring.','Implemented role-based access and input validation to prevent score tampering.','Handled concurrent judge submissions with fault tolerance under high event traffic.','Added integration testing and structured logging to improve reliability and issue triage.']},
-            6:{num:'06 — AI/ML',name:'Medical Image Analysis',stack:'Federated Learning · PyTorch · Flower · ResNet · FedAvg',link:'https://github.com/arpikhot/MEDICAL-IMAGE-ANALYSIS',bullets:['Built federated training pipeline using PyTorch with Flower to coordinate multi-client training rounds.','Implemented FedAvg aggregation with client-side validation and weighted model averaging.','Trained ResNet CNN models with checkpointing, synchronization, and failure recovery.','Tracked loss/accuracy and round metrics with automated logging to monitor convergence.']},
-            7:{num:'07 — ML',name:'Sentiment Analysis',stack:'Python · scikit-learn · NLP · Ridge · KNN · Random Forest',link:'https://github.com/arpikhot/Sentiment-Analysis',bullets:['Compared Ridge Classifier, KNN, and Random Forest for multi-class sentiment classification.','Evaluated models across positive, negative, and neutral datasets with cross-validation.','Applied TF-IDF vectorization and feature engineering for optimal model performance.','Analyzed precision, recall, and F1 across classifiers to identify best-fit model per use case.']}
+            1:{num:'01 — AI/ML',name:'Computer-Use Automation System',stack:'Python · Playwright · LLM Agents (Groq) · FastAPI · SQLite · Pydantic',link:'https://github.com/arpikhot/MemberDesk--Interface',bullets:['Built two-phase automation using a Groq-hosted Llama 3.3 70B agent to discover workflows on a no-API legacy UI.','Designed zero-LLM replay engine achieving 92% success across 6 runtime outcomes.','Added form-state guardrails before irreversible actions with human-in-the-loop browser handoff.','Exposed capabilities via typed Python and REST interface with JSON Schema inputs.']},
+            2:{num:'02 — AI/ML',name:'RhythmRx',stack:'FastAPI · LlamaIndex · ChromaDB · PubMedBERT · Supabase',link:'https://github.com/UnitedAI-Projects/Team-Accessibility',bullets:['Built RAG pipeline via LlamaIndex + ChromaDB over 95 PubMed papers for evidence-based therapy.','Designed caregiver UI with SHA-256 PIN auth, BPM override, WCAG 2.1 AA for Parkinson\'s patients.','Integrated MusicBrainz, YouTube & TMDb APIs for era-matched songs personalized by PD stage.','Implemented 3-layer hallucination defence for clinical BPM safety across 4 PD stages.']},
+            3:{num:'03 — AI/ML',name:'Multi-Agent Incident Response',stack:'LangGraph · LLaMA 3 · Groq API · Python · JSON',link:'https://github.com/arpikhot/Cloud-Incident--Response-AI-',bullets:['Built LangGraph multi-agent pipeline using Groq API and LLaMA 3.3-70B for cloud incident response.','Engineered tool-grounded reasoning with log queries, metric analysis, and runbook lookup agents.','Simulated CPU overload, bad deployment, and cascading failure scenarios for LLM evaluation.','Achieved 95% diagnosis accuracy with automated postmortem reports and root cause analysis.']},
+            4:{num:'04 — DATA',name:'Crime Hotspot Prediction',stack:'Python · Streamlit · Pandas · scikit-learn · Plotly',link:'https://github.com/arpikhot/CityUnmasked---Visualization-and-Analysis',bullets:['Built Streamlit dashboard analyzing Syracuse crime, vacancy, unfit, and code violation datasets.','Used BallTree (Haversine) for hotspot analysis — crime was 2x higher within 100m of blight.','Built Logistic Regression model predicting 4 high-risk zones and 10 hotspot locations.','Used statsmodels Granger causality + Plotly visuals to support targeted city interventions.']},
+            5:{num:'05 — FULL-STACK',name:'CuseRents',stack:'Django · React · RESTful APIs · SQL · OAuth 2.0',link:'#',bullets:['Built full-stack rental marketplace using Django REST, ORM and React Hooks for end-to-end bookings.','Implemented OAuth 2.0 auth with protected routes, access control, and secure transactions.','Added distance-based search and optimized DB queries to improve UX by 40%.','Designed modular services and normalized schemas to improve scalability and feature delivery.']},
+            6:{num:'06 — FULL-STACK',name:'Automated Poster Scoring',stack:'Backend APIs · QR Identification · Real-time Scoring',link:'https://github.com/arpikhot/Poster-Scoring-System',bullets:['Developed secure web system with backend APIs, QR-based identification, and real-time scoring.','Implemented role-based access and input validation to prevent score tampering.','Handled concurrent judge submissions with fault tolerance under high event traffic.','Added integration testing and structured logging to improve reliability and issue triage.']},
+            7:{num:'07 — AI/ML',name:'Medical Image Analysis',stack:'Federated Learning · PyTorch · Flower · ResNet · FedAvg',link:'https://github.com/arpikhot/MEDICAL-IMAGE-ANALYSIS',bullets:['Built federated training pipeline using PyTorch with Flower to coordinate multi-client training rounds.','Implemented FedAvg aggregation with client-side validation and weighted model averaging.','Trained ResNet CNN models with checkpointing, synchronization, and failure recovery.','Tracked loss/accuracy and round metrics with automated logging to monitor convergence.']},
+            8:{num:'08 — ML',name:'Sentiment Analysis',stack:'Python · scikit-learn · NLP · Ridge · KNN · Random Forest',link:'https://github.com/arpikhot/Sentiment-Analysis',bullets:['Compared Ridge Classifier, KNN, and Random Forest for multi-class sentiment classification.','Evaluated models across positive, negative, and neutral datasets with cross-validation.','Applied TF-IDF vectorization and feature engineering for optimal model performance.','Analyzed precision, recall, and F1 across classifiers to identify best-fit model per use case.']}
         };
 
         const overlay = document.getElementById('flipOverlay');
